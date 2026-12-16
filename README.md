@@ -13,7 +13,7 @@ Route every [puppeteer-extra](https://github.com/berstend/puppeteer-extra) page 
 
 ## Why
 
-Automating a real Chromium from a datacenter IP gets you blocked, CAPTCHA-walled, and rate-limited. This plugin plugs ProxyHat's residential IPs (50M+ across 148+ countries) into any puppeteer-extra browser through the same `puppeteer.use()` API you already use for stealth — a fresh residential IP per connection by default, one pinned IP for the whole browser when you ask for it, and gateway authentication wired up for every page automatically. It composes cleanly alongside `puppeteer-extra-plugin-stealth`.
+Automating a real Chromium from a datacenter IP gets you blocked, CAPTCHA-walled, and rate-limited. This plugin plugs ProxyHat's residential IPs (50M+ across 195+ countries) into any puppeteer-extra browser through the same `puppeteer.use()` API you already use for stealth — a fresh residential IP per connection by default, one pinned IP for the whole browser when you ask for it, and gateway authentication wired up for every page automatically. It composes cleanly alongside `puppeteer-extra-plugin-stealth`.
 
 ## Install
 
@@ -21,7 +21,7 @@ Automating a real Chromium from a datacenter IP gets you blocked, CAPTCHA-walled
 npm install puppeteer-extra-plugin-proxyhat
 ```
 
-`puppeteer-extra` and `puppeteer` are peer dependencies — bring your own versions.
+`puppeteer-extra` and `puppeteer` are peer dependencies — bring your own versions (`puppeteer >=20 <27`, `puppeteer-extra >=3 <4`).
 
 ## Quick start
 
@@ -84,6 +84,10 @@ browser (every page shares it):
   across every page, so the entire browser exits from a single pinned IP for the
   TTL. Launch a **new browser** to rotate to a different sticky IP.
 
+## Parallel use
+
+One session id per worker. With `sticky` set, the plugin mints one session id for the whole browser. A single sid saturates at roughly 4-5 parallel tunnels, so run one browser (one plugin instance) per parallel worker, or leave `sticky` off (the default, rotating) for scraping and search at volume.
+
 ## How it works
 
 `ProxyHatPlugin(options)` returns a `PuppeteerExtraPlugin`. On the first launch it
@@ -107,6 +111,11 @@ and point `--proxy-server` at `127.0.0.1:<port>`. That's intentionally left out
 of core — most workloads want either rotating-per-connection or one browser per
 identity (launch a fresh browser to get a fresh IP), both of which this plugin
 covers out of the box.
+
+## More
+
+- Connection grammar and gateway reference: <https://docs.proxyhat.com/connecting>
+- Agent-oriented notes for this package: [AGENTS.md](./AGENTS.md)
 
 ## License
 

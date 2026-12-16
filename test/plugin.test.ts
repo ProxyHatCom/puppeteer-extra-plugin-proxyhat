@@ -108,3 +108,10 @@ describe("ProxyHatPlugin", () => {
     expect(creds.password).toBe("gwp");
   });
 });
+
+describe("city requires region", () => {
+  it("rejects a city without a region", async () => {
+    const plugin = ProxyHatPlugin({ username: "user", password: "pass", country: "us", city: "los_angeles" });
+    await expect(plugin.onPageCreated(fakePage() as never)).rejects.toThrow(/requires `region`/);
+  });
+});

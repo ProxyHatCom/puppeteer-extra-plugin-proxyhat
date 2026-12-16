@@ -1,6 +1,6 @@
 {
   "name": "puppeteer-extra-plugin-proxyhat",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "puppeteer-extra plugin that routes every page through ProxyHat residential proxies — rotating IPs, geo-targeting, and sticky sessions, with automatic gateway auth via page.authenticate.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -56,10 +56,11 @@
     "puppeteer-extra-plugin": "^3.2.3"
   },
   "peerDependencies": {
-    "puppeteer": ">=20",
-    "puppeteer-extra": ">=3.0.0"
+    "puppeteer": ">=20 <27",
+    "puppeteer-extra": ">=3.0.0 <4"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "puppeteer": "^24.0.0",
     "puppeteer-extra": "^3.3.6",
     "tsup": "^8.0.0",
