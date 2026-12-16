@@ -70,7 +70,6 @@ export class PuppeteerExtraPluginProxyHat extends PuppeteerExtraPlugin {
     if (!this._auth) {
       this._auth = (async () => {
         const opts = this.options;
-        const creds = await resolveCredentials(opts);
         const targeting: ConnectionTargeting = {
           country: opts.country,
           region: opts.region,
@@ -79,6 +78,7 @@ export class PuppeteerExtraPluginProxyHat extends PuppeteerExtraPlugin {
           filter: opts.filter,
         };
         assertCityHasRegion(targeting, "puppeteer-extra-plugin-proxyhat");
+        const creds = await resolveCredentials(opts);
         return {
           username: buildProxyUsername(creds.username, targeting),
           password: creds.password,

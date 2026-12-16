@@ -4,7 +4,7 @@ puppeteer-extra plugin that points Chromium at the ProxyHat gateway and authenti
 
 - Install: `npm install puppeteer-extra-plugin-proxyhat` (Node >= 18). Peer: `puppeteer >=20 <27`, `puppeteer-extra >=3.0.0 <4`.
 - Credentials (any one way): `PROXYHAT_API_KEY` (auto-picks an active sub-user, or `PROXYHAT_SUBUSER` to name one) or `PROXYHAT_USERNAME` + `PROXYHAT_PASSWORD` (sub-user gateway login).
-- Gateway: `gate.proxyhat.com` — HTTP `8080`, SOCKS5 `1080` (use `socks5h` so DNS resolves at the gateway).
+- Gateway: `gate.proxyhat.com` — HTTP `8080`, SOCKS5 `1080` (use `socks5h://` where the client supports it; Chromium/Playwright/Puppeteer don't, so use `http://` there).
 - Targeting lives in the proxy username: `-country-xx[-region-r][-city-c][-sid-<hex>-ttl-<dur>]`. Docs: https://docs.proxyhat.com/connecting
 
 ## Traps
