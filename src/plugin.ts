@@ -6,7 +6,7 @@ import {
   type ConnectionTargeting,
 } from "proxyhat";
 import type { LaunchOptions, Page } from "puppeteer";
-import { resolveCredentials, type CredentialOptions } from "./resolve.js";
+import { assertCityHasRegion, resolveCredentials, type CredentialOptions } from "./resolve.js";
 
 export type { ConnectionTargeting } from "proxyhat";
 export type { CredentialOptions, ResolvedCredentials } from "./resolve.js";
@@ -78,6 +78,7 @@ export class PuppeteerExtraPluginProxyHat extends PuppeteerExtraPlugin {
           sticky: opts.sticky,
           filter: opts.filter,
         };
+        assertCityHasRegion(targeting, "puppeteer-extra-plugin-proxyhat");
         return {
           username: buildProxyUsername(creds.username, targeting),
           password: creds.password,
