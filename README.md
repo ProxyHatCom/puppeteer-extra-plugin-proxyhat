@@ -13,7 +13,7 @@ Route every [puppeteer-extra](https://github.com/berstend/puppeteer-extra) page 
 
 ## Why
 
-Automating a real Chromium from a datacenter IP gets you blocked, CAPTCHA-walled, and rate-limited. This plugin plugs ProxyHat's residential IPs (50M+ across 195+ countries) into any puppeteer-extra browser through the same `puppeteer.use()` API you already use for stealth — a fresh residential IP per connection by default, one pinned IP for the whole browser when you ask for it, and gateway authentication wired up for every page automatically. It composes cleanly alongside `puppeteer-extra-plugin-stealth`.
+Automating a real Chromium from a datacenter IP gets you blocked, CAPTCHA-walled, and rate-limited. This plugin plugs ProxyHat's residential IPs (50M+ across 150+ countries) into any puppeteer-extra browser through the same `puppeteer.use()` API you already use for stealth — a fresh residential IP per connection by default, one pinned IP for the whole browser when you ask for it, and gateway authentication wired up for every page automatically. It composes cleanly alongside `puppeteer-extra-plugin-stealth`.
 
 ## Install
 
